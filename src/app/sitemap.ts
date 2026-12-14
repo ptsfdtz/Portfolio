@@ -1,16 +1,7 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-const WEBSITE_HOST_URL = process.env.SITE_URL ?? "http://localhost:3000";
+import { siteConfig } from "@/config/site";
 
-type changeFrequency = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const changeFrequency = "daily" as changeFrequency;
-  const routes = ["", "/resume"].map((route) => ({
-    url: `${WEBSITE_HOST_URL}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency,
-  }));
-
-  return routes;
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: new URL("/", siteConfig.url).href }];
 }

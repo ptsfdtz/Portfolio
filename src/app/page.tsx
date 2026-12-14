@@ -1,4 +1,5 @@
 import Home from "@/components/home";
+import { siteConfig } from "@/config/site";
 
 export default function App() {
   const assets = {
@@ -8,7 +9,6 @@ export default function App() {
     liteMark: "/placeholders/LiteMark.png",
     chatbot: "/placeholders/physics-lab.png",
     paper: "/placeholders/coin-search.png",
-    resume: "https://resume.ptsfdtz.top/",
   };
 
   const photos = [
@@ -30,7 +30,7 @@ export default function App() {
       liteMarkUrl={assets.liteMark}
       paperUrl={assets.paper}
       photos={photos}
-      resumeUrl={assets.resume}
+      resumeUrl={siteConfig.links.resume}
     />
   );
 }
