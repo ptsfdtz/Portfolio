@@ -8,6 +8,7 @@ import Paper from "./paper";
 import { AnimationSwitch } from "./animation-swith";
 import MiniPic from "./mini-pic";
 
+import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
 import AvatarTransition from "@/components/avatar";
 import { DockDemo } from "@/components/dock-demo";
@@ -94,7 +95,7 @@ const Home = ({
             selectedCard[tabSelected]["avatar"] ? "opacity-100" : "opacity-50",
           )}
         >
-          <AvatarTransition avatarUrl={avatarUrl} dogUrl={dogUrl} />
+          <AvatarTransition avatarUrl={publicAsset(avatarUrl)} dogUrl={publicAsset(dogUrl)} />
           <p className="text-sm md:text-medium">
             Hey! I’m <span className="font-oleo text-2xl"> PTSFDTZ</span>, a software
             developer,focus on react.js and web3 development. I love building beautiful and
@@ -154,7 +155,7 @@ const Home = ({
             selectedCard[tabSelected]["liteMark"] ? "opacity-100" : "opacity-50",
           )}
         >
-          <WebAgent liteMarkUrl={liteMarkUrl} />
+          <WebAgent liteMarkUrl={publicAsset(liteMarkUrl)} />
         </div>
         <div
           key="chatBot"
@@ -163,7 +164,7 @@ const Home = ({
             selectedCard[tabSelected]["chatBot"] ? "opacity-100" : "opacity-50",
           )}
         >
-          <Chatbot chatbotUrl={chatbotUrl} />
+          <Chatbot chatbotUrl={publicAsset(chatbotUrl)} />
         </div>
         <div
           key="miniModel"
@@ -186,7 +187,7 @@ const Home = ({
             selectedCard[tabSelected]["actions"] ? "opacity-100" : "opacity-50",
           )}
         >
-          <Actions photoUrl={actionImageUrl} />
+          <Actions photoUrl={publicAsset(actionImageUrl)} />
         </div>
         <div
           key="paper"
@@ -195,7 +196,7 @@ const Home = ({
             selectedCard[tabSelected]["paper"] ? "opacity-100" : "opacity-50",
           )}
         >
-          <Paper paperUrl={paperUrl} />
+          <Paper paperUrl={publicAsset(paperUrl)} />
         </div>
       </Responsive>
     </div>

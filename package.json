@@ -23,6 +23,8 @@
     ]
   },
   "dependencies": {
+    "@fontsource/oleo-script": "6.0.0",
+    "@fontsource/ubuntu": "6.0.0",
     "@nextui-org/button": "^2.0.31",
     "@nextui-org/code": "^2.0.27",
     "@nextui-org/input": "^2.1.21",

@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { Providers } from "./providers";
 
+import { publicAsset } from "@/lib/public-asset";
 import { siteConfig } from "@/config/site";
 import { fontOleoScript, fontUbuntu } from "@/config/fonts";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: "/favicon.svg",
+    icon: publicAsset("/favicon.svg"),
   },
 };
 

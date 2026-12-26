@@ -1,6 +1,7 @@
 import { useTheme } from "next-themes";
 import { Image } from "@nextui-org/react";
 
+import { publicAsset } from "@/lib/public-asset";
 const MiniPic = () => {
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -8,9 +9,17 @@ const MiniPic = () => {
   return (
     <div>
       {isDark ? (
-        <Image alt="cover" className="rounded-b-none object-cover" src="mini-dark.jpg" />
+        <Image
+          alt="cover"
+          className="rounded-b-none object-cover"
+          src={publicAsset("/mini-dark.jpg")}
+        />
       ) : (
-        <Image alt="cover" className="rounded-b-none object-cover" src="mini-light.jpg" />
+        <Image
+          alt="cover"
+          className="rounded-b-none object-cover"
+          src={publicAsset("/mini-light.jpg")}
+        />
       )}
     </div>
   );

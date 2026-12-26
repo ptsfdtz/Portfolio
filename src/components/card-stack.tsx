@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
+import { publicAsset } from "@/lib/public-asset";
 const CARD_OFFSET = 4;
 const ROTATION_FACTOR = 6;
 
@@ -22,7 +23,7 @@ const CardStack: React.FC<CardStackProps> = ({ photos }) => {
     if (photos.length > 0) {
       const initialCards = photos.map((imageUrl, index) => ({
         id: index,
-        imageUrl: imageUrl,
+        imageUrl: publicAsset(imageUrl),
         rotation: (index % 2 === 0 ? 1 : -1) * ROTATION_FACTOR * Math.random(),
       }));
 

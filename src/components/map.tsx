@@ -3,6 +3,7 @@ import mapboxgl from "mapbox-gl";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 
+import { publicAsset } from "@/lib/public-asset";
 const MapComponent: React.FC = () => {
   const { theme } = useTheme();
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ const MapComponent: React.FC = () => {
           alt="Map"
           className="w-full h-full object-cover"
           height={300}
-          src="/map.jpg"
+          src={publicAsset("/map.jpg")}
           width={300}
         />
       )}

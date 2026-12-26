@@ -14,6 +14,7 @@ import {
 import { LayerMaterial, Color, Depth } from "lamina";
 import { useTheme } from "next-themes";
 
+import { publicAsset } from "@/lib/public-asset";
 export function MiniModel() {
   const [degraded, degrade] = useState(false);
   const { theme } = useTheme();
@@ -44,7 +45,7 @@ export function MiniModel() {
 }
 
 function Mini(props: any) {
-  const { scene, nodes, materials } = useGLTF("/mini.glb") as any;
+  const { scene, nodes, materials } = useGLTF(publicAsset("/mini.glb")) as any;
   useLayoutEffect(() => {
     Object.values(nodes).forEach((node) => {
       if (node instanceof THREE.Mesh) {
